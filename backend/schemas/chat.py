@@ -62,4 +62,6 @@ class MessageResponse(BaseModel):
     role: str
     content: str
     mode: Optional[str] = None
+    sources: Optional[List[dict]] = []
+    latency_ms: Optional[int] = None
     created_at: Optional[str] = None

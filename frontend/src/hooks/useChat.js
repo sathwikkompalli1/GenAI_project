@@ -1,15 +1,20 @@
 /**
  * ConfigPilot AI — Chat Hook
  * SSE streaming + message state management.
- * (Stub — full implementation in Phase 2)
+ * Messages are stored in the global Zustand store so they
+ * persist across page navigation.
  */
 
 import { useState, useCallback, useRef } from 'react';
 import { API_BASE_URL } from '../services/api';
 import { auth } from '../services/firebase';
+import useAppStore from '../store/appStore';
 
 export function useChat() {
-  const [messages, setMessages] = useState([]);
+  const messages = useAppStore((s) => s.messages);
+  const setMessages = useAppStore((s) => s.setMessages);
+  const clearMessagesStore = useAppStore((s) => s.clearMessages);
+
   const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError] = useState(null);
   const abortRef = useRef(null);
@@ -17,6 +22,9 @@ export function useChat() {
   const sendMessage = useCallback(async (query, docId, mode = 'standard', deviceFilter = null) => {
     setError(null);
     setIsStreaming(true);
+
+    // Snapshot current messages for conversation history context
+    const currentMessages = useAppStore.getState().messages;
 
     // Add user message immediately
     const userMessage = { role: 'user', content: query, mode };
@@ -39,7 +47,7 @@ export function useChat() {
           doc_id: docId,
           mode,
           device_filter: deviceFilter,
-          conversation_history: messages.slice(-6).map(m => ({ role: m.role, content: m.content })),
+          conversation_history: currentMessages.slice(-6).map(m => ({ role: m.role, content: m.content })),
         }),
       });
 
@@ -100,15 +108,16 @@ export function useChat() {
     } finally {
       setIsStreaming(false);
     }
-  }, [messages]);
+  }, [setMessages]);
 
   const clearMessages = useCallback(() => {
-    setMessages([]);
+    clearMessagesStore();
     setError(null);
-  }, []);
+  }, [clearMessagesStore]);
 
   return {
     messages,
+    setMessages,
     isStreaming,
     error,
     sendMessage,

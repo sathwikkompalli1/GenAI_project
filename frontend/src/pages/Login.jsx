@@ -67,27 +67,7 @@ export default function Login() {
       position: 'relative',
       overflow: 'hidden',
     }}>
-      {/* Background orbs */}
-      <div style={{
-        position: 'absolute',
-        width: '400px',
-        height: '400px',
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(0, 212, 255, 0.08) 0%, transparent 70%)',
-        top: '-100px',
-        right: '-100px',
-        pointerEvents: 'none',
-      }} />
-      <div style={{
-        position: 'absolute',
-        width: '300px',
-        height: '300px',
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(123, 47, 247, 0.08) 0%, transparent 70%)',
-        bottom: '-50px',
-        left: '-50px',
-        pointerEvents: 'none',
-      }} />
+      {/* Background handled globally by CSS */}
 
       {/* Left Panel — Features */}
       <div style={{

@@ -3,7 +3,7 @@
  * Project overview, architecture, and technology stack.
  */
 
-import Navbar from '../components/Navbar';
+ 
 import {
   HiOutlineCpuChip,
   HiOutlineDocumentMagnifyingGlass,
@@ -16,27 +16,26 @@ import {
 export default function About() {
   const features = [
     { icon: <HiOutlineDocumentMagnifyingGlass size={28} />, title: 'Document Intelligence', desc: 'Upload PDF/DOCX config guides and query them with natural language.' },
-    { icon: <HiOutlineCpuChip size={28} />, title: 'RAG Pipeline', desc: 'FAISS vector search + Gemini LLM for accurate, grounded responses.' },
+    { icon: <HiOutlineCpuChip size={28} />, title: 'RAG Pipeline', desc: 'FAISS vector search + Groq Llama 3 LLM for accurate, lightning-fast responses.' },
     { icon: <HiOutlineCommandLine size={28} />, title: 'CLI Extraction', desc: 'Commands Only mode strips prose and returns just the config commands.' },
     { icon: <HiOutlineShieldCheck size={28} />, title: 'Config Validator', desc: 'Audit configurations for syntax errors, security issues, and best practices.' },
-    { icon: <HiOutlineAcademicCap size={28} />, title: 'Adaptive Modes', desc: 'Beginner-friendly explanations or expert-level precision — you choose.' },
+    { icon: <HiOutlineAcademicCap size={28} />, title: 'Persistent Sessions', desc: 'Global state management ensures your chat history is automatically saved and resumeable.' },
     { icon: <HiOutlineBolt size={28} />, title: 'Streaming Responses', desc: 'Real-time SSE streaming for instant, token-by-token answers.' },
   ];
 
   const techStack = [
     { layer: 'Frontend', tech: 'React 18 + Vite + Tailwind CSS' },
+    { layer: 'State Management', tech: 'Zustand' },
     { layer: 'Backend', tech: 'FastAPI (Python 3.11)' },
     { layer: 'Embeddings', tech: 'all-MiniLM-L6-v2 (384-dim)' },
     { layer: 'Vector Store', tech: 'FAISS (in-process)' },
-    { layer: 'LLM', tech: 'Google Gemini 1.5 Flash / Pro' },
+    { layer: 'LLM', tech: 'Groq (Llama-3.3-70b-versatile)' },
     { layer: 'Auth', tech: 'Firebase Authentication' },
     { layer: 'Database', tech: 'Supabase (PostgreSQL)' },
   ];
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Navbar />
-
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
       <main style={{ flex: 1, padding: '2rem', maxWidth: '900px', margin: '0 auto', width: '100%' }}>
         {/* Hero */}
         <div className="animate-fade-in-up" style={{ textAlign: 'center', marginBottom: '3rem', paddingTop: '2rem' }}>
@@ -140,15 +139,7 @@ export default function About() {
           </div>
         </div>
 
-        {/* Footer */}
-        <p style={{
-          textAlign: 'center',
-          color: 'var(--cp-text-muted)',
-          fontSize: '0.8rem',
-          paddingBottom: '2rem',
-        }}>
-          Built with ❤️ for networking students and engineers • Powered by Google Gemini
-        </p>
+
       </main>
     </div>
   );

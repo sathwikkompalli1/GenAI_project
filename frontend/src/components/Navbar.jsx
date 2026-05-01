@@ -14,7 +14,6 @@ export default function Navbar() {
   const navLinks = [
     { to: '/chat', label: 'Chat', icon: <HiOutlineChatBubbleLeftRight size={18} /> },
     { to: '/documents', label: 'Documents', icon: <HiOutlineDocumentText size={18} /> },
-    { to: '/about', label: 'About', icon: <HiOutlineInformationCircle size={18} /> },
   ];
 
   return (
@@ -26,35 +25,59 @@ export default function Navbar() {
       alignItems: 'center',
       justifyContent: 'space-between',
       padding: '0.75rem 1.5rem',
-      background: 'rgba(15, 15, 26, 0.85)',
-      backdropFilter: 'blur(20px)',
+      background: 'rgba(3, 3, 5, 0.6)',
+      backdropFilter: 'blur(24px)',
       borderBottom: '1px solid var(--cp-border)',
     }}>
-      {/* Logo */}
-      <Link to="/chat" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
-        <div style={{
-          width: '36px',
-          height: '36px',
-          borderRadius: '10px',
-          background: 'var(--cp-accent-gradient)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '1.1rem',
-          fontWeight: '800',
-          color: 'white',
-        }}>
-          CP
-        </div>
-        <span style={{
-          fontSize: '1.1rem',
-          fontWeight: '700',
-          color: 'var(--cp-text-primary)',
-          letterSpacing: '-0.02em',
-        }}>
-          Config<span className="gradient-text">Pilot</span>
-        </span>
-      </Link>
+      {/* Left Section: Logo & About Icon */}
+      <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <Link to="/chat" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
+          <div style={{
+            width: '36px',
+            height: '36px',
+            borderRadius: '10px',
+            background: 'var(--cp-accent-gradient)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '1.1rem',
+            fontWeight: '800',
+            color: 'white',
+          }}>
+            CP
+          </div>
+          <span style={{
+            fontSize: '1.1rem',
+            fontWeight: '700',
+            color: 'var(--cp-text-primary)',
+            letterSpacing: '-0.02em',
+          }}>
+            Config<span className="gradient-text">Pilot</span>
+          </span>
+        </Link>
+        <Link 
+          to="/about" 
+          title="About ConfigPilot"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            color: 'var(--cp-text-muted)',
+            transition: 'all 0.2s ease',
+            padding: '0.25rem',
+            borderRadius: '50%',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.color = 'var(--cp-accent-primary)';
+            e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.color = 'var(--cp-text-muted)';
+            e.currentTarget.style.background = 'transparent';
+          }}
+        >
+          <HiOutlineInformationCircle size={20} />
+        </Link>
+      </div>
 
       {/* Nav Links */}
       <div style={{ display: 'flex', gap: '0.25rem' }}>
@@ -97,8 +120,8 @@ export default function Navbar() {
         })}
       </div>
 
-      {/* User Info */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+      {/* Right Section: User Info */}
+      <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '0.75rem' }}>
         {user && (
           <>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

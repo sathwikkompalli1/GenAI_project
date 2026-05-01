@@ -5,7 +5,7 @@
 
 import { useState, useEffect } from 'react';
 import { useDocuments } from '../hooks/useDocuments';
-import Navbar from '../components/Navbar';
+ 
 import UploadModal from '../components/UploadModal';
 import {
   HiOutlineDocumentArrowUp,
@@ -35,9 +35,7 @@ export default function Documents() {
   }, [documents, fetchDocuments]);
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Navbar />
-
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
       <main style={{ flex: 1, padding: '2rem', maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -151,7 +149,7 @@ export default function Documents() {
                           fontSize: '0.72rem',
                           padding: '0.15rem 0.5rem',
                           borderRadius: '6px',
-                          background: 'rgba(0, 212, 255, 0.1)',
+                          background: 'rgba(0, 242, 254, 0.1)',
                           color: 'var(--cp-accent-primary)',
                         }}>
                           {tag}
@@ -162,7 +160,7 @@ export default function Documents() {
                           fontSize: '0.72rem',
                           padding: '0.15rem 0.5rem',
                           borderRadius: '6px',
-                          background: 'rgba(123, 47, 247, 0.1)',
+                          background: 'rgba(79, 172, 254, 0.1)',
                           color: 'var(--cp-accent-secondary)',
                         }}>
                           {tag}
